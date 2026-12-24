@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ChevronLeft, ChevronRight, ShieldCheck, Clock, Award } from 'lucide-react';
 import { productLines } from '../data/projects.js';
 import Seo from '../components/Seo';
+import { track } from '../analytics.js';
 import './Home.scss';
 
 const Home = () => {
@@ -25,6 +26,7 @@ const Home = () => {
       `Razón social / RUC: ${formData.ruc}\n` +
       `Producto en consulta: ${formData.producto}`;
     window.open(`https://wa.me/51932528794?text=${encodeURIComponent(mensaje)}`, '_blank', 'noopener,noreferrer');
+    track('generate_lead', { formulario: 'inicio_whatsapp' });
   };
 
   const productsRef = useRef(null);

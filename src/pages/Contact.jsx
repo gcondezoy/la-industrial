@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { FaMapMarkerAlt, FaPhoneAlt, FaEnvelope, FaClock } from 'react-icons/fa';
 import Seo from '../components/Seo';
+import { track } from '../analytics.js';
 import './Contact.scss';
 
 const Contacto = () => {
@@ -46,6 +47,7 @@ const Contacto = () => {
       const data = await res.json();
       if (data.success) {
         setStatus('success');
+        track('generate_lead', { formulario: 'contacto', servicio: formData.servicio });
         setFormData({ nombre: '', ruc: '', email: '', telefono: '', servicio: '', mensaje: '' });
       } else {
         setStatus('error');
