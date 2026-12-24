@@ -7,7 +7,7 @@ const About = () => {
   return (
     <div className="about-page">
       <Seo
-        title="Nosotros | Fabricantes de Carrocerías con más de 40 años - La Industrial S.A.C."
+        title="Fabricantes de Carrocerías en Lima desde hace 40 años | Nosotros"
         description="Más de 40 años fabricando carrocerías en metal y madera para transporte pesado en el Perú. Conoce nuestra misión, visión e ingeniería de precisión."
         path="/nosotros"
       />

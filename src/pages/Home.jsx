@@ -35,7 +35,7 @@ const Home = () => {
 
   const heroSlides = [
     {
-      title: "FABRICACIÓN DE CARROCERÍAS METÁLICAS",
+      title: "CARROCERÍAS METÁLICAS Y DE MADERA PARA CAMIONES",
       desc: "Conoce todos nuestros modelos y elige la que más se adecue a tu negocio.",
       img: "/fabricacion-carroceria-camion-diseno-azul.webp"
     },
@@ -160,8 +160,8 @@ const Home = () => {
   return (
     <div className="home-container">
       <Seo
-        title="Carrocerías La Industrial S.A.C. | Fabricación de Carrocerías Metálicas y Furgones en Lima, Perú"
-        description="Fabricantes de carrocerías metálicas y de madera para transporte pesado: furgones, barandas, tolvas, cisternas y plataformas. Cotiza tu carrocería en Puente Piedra, Lima - Perú."
+        title="Carrocerías para Camiones en Lima | Fábrica La Industrial"
+        description="Fabricantes de carrocerías en Lima con más de 40 años: madera, furgones, barandas y tolvas de volquete a medida. 24 meses de garantía. Cotiza por WhatsApp."
         path="/"
       />
 
@@ -172,7 +172,8 @@ const Home = () => {
             <img src={slide.img} alt={slide.title} className="slide-bg" />
             <div className="slide-overlay"></div>
             <div className="slide-content">
-              <h1>{slide.title}</h1>
+              {/* Un solo h1 por página: el del primer slide */}
+              {index === 0 ? <h1>{slide.title}</h1> : <h2>{slide.title}</h2>}
               <p>{slide.desc}</p>
               <Link to="/contacto" className="btn-primary">COTIZA AQUÍ →</Link>
             </div>

@@ -174,6 +174,7 @@ export const productLines = [
       {
         id: 'modificacion-volquete-17m3',
         title: 'Modificación de Volquete 17 m³',
+        date: '2026-10-28T12:00:00-05:00', // publicación (Google la pide para los videos)
         desc: 'Puerta basculante a dos hojas para doble función.',
         longDesc: 'Modificación de volquete de 17 m³ realizada en nuestro taller. Se instaló una puerta posterior basculante a dos hojas, diseñada para cumplir doble función y adaptarse a las distintas maniobras de descarga del cliente.',
         specs: [

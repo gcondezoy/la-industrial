@@ -305,6 +305,71 @@ $whatsapp-green: #25d366;
   }
 }
 
+// --- Preguntas frecuentes y líneas relacionadas ---
+.project-detail-container {
+  .faq-section, .related-lines {
+    margin-top: 50px;
+
+    h2 {
+      font-size: 1.4rem;
+      color: $primary-color;
+      margin: 0 0 18px;
+    }
+  }
+
+  .faq-section {
+    max-width: 800px;
+
+    details {
+      border-bottom: 1px solid $border-color;
+      padding: 16px 0;
+    }
+
+    summary {
+      font-weight: bold;
+      cursor: pointer;
+      line-height: 1.5;
+      &:hover { color: $primary-color; }
+    }
+
+    p {
+      margin: 10px 0 0;
+      color: $text-light;
+      line-height: 1.6;
+    }
+  }
+
+  .related-lines ul {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    a {
+      display: block;
+      padding: 11px 18px;
+      border: 1px solid $border-color;
+      border-radius: 8px;
+      color: $primary-color;
+      font-weight: bold;
+      text-decoration: none;
+      &:hover { border-color: $primary-color; }
+    }
+  }
+}
+
+.error-page {
+  padding: 120px 20px 80px;
+  text-align: center;
+
+  .back-btn {
+    display: inline-block;
+    margin-top: 20px;
+    color: $primary-color;
+    font-weight: bold;
+  }
+}
+
 /* --- ESTILOS DEL LIGHTBOX (MODAL EMERGENTE DE IMAGEN) --- */
 .lightbox-overlay {
   position: fixed;

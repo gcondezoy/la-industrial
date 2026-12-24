@@ -1,7 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { productLines } from '../data/projects.js';
-import Seo from '../components/Seo';
+import { lineSeo, altFromFile } from '../data/seo.js';
+import Seo, { SITE_URL, breadcrumb } from '../components/Seo';
+import NotFound from './NotFound';
 import './ProjectDetail.scss';
 
 const ProjectDetail = () => {
@@ -19,20 +21,35 @@ const ProjectDetail = () => {
   }, [id]);
 
   if (!line) {
-    return (
-      <div className="error-page">
-        <h2>Línea de producción no encontrada</h2>
-        <Link to="/" className="back-btn">Regresar al catálogo</Link>
-      </div>
-    );
+    return <NotFound />;
   }
+
+  const seo = lineSeo[line.id] || {};
+  const h1 = seo.h1 || line.title;
+  const path = `/proyecto/${line.id}`;
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      breadcrumb([['Inicio', '/'], ['Catálogo', '/proyectos'], [h1, path]]),
+      {
+        '@type': 'Service',
+        name: h1,
+        description: line.longDesc,
+        url: SITE_URL + path,
+        image: line.images.map((img) => encodeURI(SITE_URL + img)),
+        areaServed: { '@type': 'Country', name: 'Perú' },
+        provider: { '@id': `${SITE_URL}/#empresa` }
+      }
+    ]
+  };
 
   return (
     <div className="project-detail-container">
       <Seo
-        title={`${line.title} | Carrocerías La Industrial S.A.C.`}
-        description={`${line.desc} Fabricación a medida en Lima, Perú. Cotiza por WhatsApp con La Industrial S.A.C.`}
-        path={`/proyecto/${line.id}`}
+        title={seo.title || `${line.title} | Carrocerías La Industrial S.A.C.`}
+        description={seo.description || `${line.desc} Fabricación a medida en Lima, Perú.`}
+        path={path}
+        jsonLd={jsonLd}
         image={line.images && line.images.length > 0 ? line.images[0] : '/logo.webp'}
       />
       <div className="container">
@@ -52,7 +69,7 @@ const ProjectDetail = () => {
                     className="product-photo-item"
                     onClick={() => setSelectedImage(imgUrl)} // Abrimos la imagen al hacer clic
                   >
-                    <img src={imgUrl} alt={`Unidad fabricada ${line.title}`} />
+                    <img src={imgUrl} alt={`${h1}: ${altFromFile(imgUrl)}`} loading={idx < 4 ? 'eager' : 'lazy'} />
                   </div>
                 ))}
               </div>
@@ -90,12 +107,15 @@ const ProjectDetail = () => {
           {/* Columna Derecha: Información Técnica */}
           <div className="detail-info">
             <span className="badge">{line.macroCategory}</span>
-            <h1>{line.title}</h1>
+            <h1>{h1}</h1>
             
             <div className="divider"></div>
             
             <h2>Descripción e Ingeniería</h2>
             <p className="long-description">{line.longDesc}</p>
+            {seo.intro?.map((texto) => (
+              <p className="long-description" key={texto}>{texto}</p>
+            ))}
 
             <h2>Especificaciones Estándar de Fábrica</h2>
             <ul className="specs-list">
@@ -119,6 +139,31 @@ const ProjectDetail = () => {
             </div>
           </div>
         </div>
+
+        {seo.faqs && (
+          <section className="faq-section">
+            <h2>Preguntas frecuentes</h2>
+            {seo.faqs.map(([pregunta, respuesta]) => (
+              <details key={pregunta}>
+                <summary>{pregunta}</summary>
+                <p>{respuesta}</p>
+              </details>
+            ))}
+          </section>
+        )}
+
+        {seo.related && (
+          <nav className="related-lines" aria-label="Otras líneas de fabricación">
+            <h2>También fabricamos</h2>
+            <ul>
+              {seo.related.map((relId) => (
+                <li key={relId}>
+                  <Link to={`/proyecto/${relId}`}>{lineSeo[relId].h1}</Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        )}
       </div>
 
       {/* MODAL / LIGHTBOX: Solo se dibuja si hay una imagen seleccionada */}

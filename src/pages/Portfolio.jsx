@@ -24,12 +24,12 @@ const Portfolio = () => {
   return (
     <div className="portfolio-section">
       <Seo
-        title="Catálogo de Carrocerías: Furgones, Barandas, Tolvas y Cisternas | La Industrial"
+        title="Modelos de Carrocerías para Camiones | Catálogo La Industrial"
         description="Conoce nuestras líneas de fabricación: furgones metálicos, barandas de madera, tolvas de volteo, cisternas, plataformas y unidades especiales. Fabricación a medida en Lima, Perú."
         path="/proyectos"
       />
       <div className="container">
-        <h2>Líneas de Fabricación</h2>
+        <h1>Modelos de Carrocerías para Camiones</h1>
         
         {/* Botones de Filtro Macro */}
         <div className="categories-filter">

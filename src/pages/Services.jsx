@@ -6,7 +6,7 @@ const Services = () => {
   return (
     <div className="services-page">
       <Seo
-        title="Servicios | Fabricación de Carrocerías, Furgones, Tolvas y Arenado - La Industrial"
+        title="Fabricación y Reparación de Carrocerías en Lima | Servicios"
         description="Fabricación a medida de carrocerías metálicas y de madera, furgones, tolvas, arenado (sandblasting), pintura epóxica y reparación estructural en Lima, Perú."
         path="/servicios"
       />

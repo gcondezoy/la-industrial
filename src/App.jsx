@@ -10,10 +10,12 @@ import Contact from './pages/Contact';
 import About from './pages/About';
 import ProjectDetail from './pages/ProjectDetail'; // (O la ruta donde lo hayas guardado)
 import ProjectWork from './pages/ProjectWork';
+import NotFound from './pages/NotFound';
 
-function App() {
+// Todo menos el router: el pre-renderizado lo envuelve en un StaticRouter
+export function AppContent() {
   return (
-    <BrowserRouter>
+    <>
       <ScrollToTop /> {/* <-- 2. Lo colocas aquí arriba */}
       <Navbar />
       <main style={{ minHeight: '80vh' }}> 
@@ -25,10 +27,19 @@ function App() {
           <Route path="/contacto" element={<Contact />} />
           <Route path="/proyecto/:id" element={<ProjectDetail />} />
           <Route path="/proyecto/:id/:workId" element={<ProjectWork />} />
+          <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
       <WhatsApp />
       <Footer />
+    </>
+  );
+}
+
+function App() {
+  return (
+    <BrowserRouter>
+      <AppContent />
     </BrowserRouter>
   );
 }

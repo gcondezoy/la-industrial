@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 // Agrega FaTiktok a tu lista de importaciones
 import { FaFacebookF, FaInstagram, FaTiktok, FaWhatsapp } from 'react-icons/fa';
+import { lineSeo } from '../data/seo.js';
 import './Footer.scss';
 
 // Números de contacto: cada uno abre WhatsApp con un mensaje ya escrito
@@ -80,6 +81,16 @@ const Footer = () => {
           </div>
 
         </div>
+
+        {/* Enlaces a cada línea: ayudan a Google a encontrar todas las páginas */}
+        <nav className="footer__lines" aria-label="Qué fabricamos">
+          <h3>Qué fabricamos</h3>
+          <ul>
+            {Object.entries(lineSeo).map(([id, { h1 }]) => (
+              <li key={id}><Link to={`/proyecto/${id}`}>{h1}</Link></li>
+            ))}
+          </ul>
+        </nav>
 
         {/* Bottom Bar */}
         <div className="footer__bottom">

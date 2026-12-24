@@ -58,7 +58,7 @@ const Contacto = () => {
   return (
     <div className="contact-page">
       <Seo
-        title="Contacto y Cotización | Carrocerías La Industrial S.A.C. - Puente Piedra, Lima"
+        title="Cotiza tu Carrocería en Puente Piedra, Lima | Contacto"
         description="Cotiza tu carrocería o furgón. Planta en Puente Piedra, Lima - Perú. Escríbenos por WhatsApp al +51 932 528 794 o al correo ventas1@carroceriaslaindustrial.com.pe."
         path="/contacto"
       />

@@ -1,7 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { productLines } from '../data/projects.js';
-import Seo from '../components/Seo';
+import { lineSeo } from '../data/seo.js';
+import Seo, { SITE_URL, breadcrumb } from '../components/Seo';
+import NotFound from './NotFound';
 import './ProjectDetail.scss';
 
 // Página de un trabajo específico dentro de una línea (ej. un volquete modificado):
@@ -27,20 +29,37 @@ const ProjectWork = () => {
   }, []);
 
   if (!line || !work) {
-    return (
-      <div className="error-page">
-        <h2>Proyecto no encontrado</h2>
-        <Link to="/proyectos" className="back-btn">Regresar al catálogo</Link>
-      </div>
-    );
+    return <NotFound />;
   }
+
+  const path = `/proyecto/${line.id}/${work.id}`;
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      breadcrumb([
+        ['Inicio', '/'],
+        ['Catálogo', '/proyectos'],
+        [lineSeo[line.id]?.h1 || line.title, `/proyecto/${line.id}`],
+        [work.title, path]
+      ]),
+      ...(work.videos || []).map((video, i) => ({
+        '@type': 'VideoObject',
+        name: `${work.title} - video ${i + 1}`,
+        description: work.longDesc,
+        thumbnailUrl: SITE_URL + video.poster,
+        contentUrl: SITE_URL + video.src,
+        uploadDate: work.date
+      }))
+    ]
+  };
 
   return (
     <div className="project-detail-container">
       <Seo
         title={`${work.title} | Carrocerías La Industrial S.A.C.`}
         description={`${work.desc} Proyecto realizado por La Industrial S.A.C. en Lima, Perú. Cotiza por WhatsApp.`}
-        path={`/proyecto/${line.id}/${work.id}`}
+        path={path}
+        jsonLd={jsonLd}
         image={work.images[0]}
       />
       <div className="container">

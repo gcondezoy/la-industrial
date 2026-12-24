@@ -1,51 +1,62 @@
-import { useEffect } from 'react';
+import { useContext, useEffect } from 'react';
+import { SeoContext } from './seoContext';
 
 // Dominio oficial del sitio (para canonical y Open Graph)
 export const SITE_URL = 'https://www.carroceriaslaindustrial.com.pe';
 
-function setMeta(attr, key, content) {
-  if (!content) return;
-  let el = document.head.querySelector(`meta[${attr}="${key}"]`);
+function setTag(selector, tag, attrs) {
+  let el = document.head.querySelector(selector);
   if (!el) {
-    el = document.createElement('meta');
-    el.setAttribute(attr, key);
+    el = document.createElement(tag);
     document.head.appendChild(el);
   }
-  el.setAttribute('content', content);
-}
-
-function setCanonical(url) {
-  let el = document.head.querySelector('link[rel="canonical"]');
-  if (!el) {
-    el = document.createElement('link');
-    el.setAttribute('rel', 'canonical');
-    document.head.appendChild(el);
-  }
-  el.setAttribute('href', url);
+  Object.entries(attrs).forEach(([k, v]) => el.setAttribute(k, v));
 }
 
 /**
- * Componente que actualiza el <title>, la meta description, la URL canónica
- * y las etiquetas Open Graph según la página en la que estemos.
- * No renderiza nada visual.
+ * Título, descripción, URL canónica, Open Graph y datos estructurados de la
+ * página. Al compilar quedan escritos en el HTML; al navegar dentro del sitio
+ * se actualizan aquí. No renderiza nada visual.
  */
-const Seo = ({ title, description, path = '', image = '/logo.webp' }) => {
+const Seo = ({ title, description, path = '/', image = '/logo.webp', jsonLd = null, noindex = false }) => {
+  const collector = useContext(SeoContext);
+  const url = SITE_URL + path;
+  const imageUrl = encodeURI(SITE_URL + image);
+  const jsonLdText = jsonLd ? JSON.stringify(jsonLd) : '';
+
+  if (collector) collector.data = { title, description, url, imageUrl, jsonLdText, noindex };
+
   useEffect(() => {
-    const url = SITE_URL + path;
-    if (title) {
-      document.title = title;
-      setMeta('property', 'og:title', title);
+    document.title = title;
+    setTag('meta[name="description"]', 'meta', { name: 'description', content: description });
+    setTag('meta[property="og:title"]', 'meta', { property: 'og:title', content: title });
+    setTag('meta[property="og:description"]', 'meta', { property: 'og:description', content: description });
+    setTag('meta[property="og:url"]', 'meta', { property: 'og:url', content: url });
+    setTag('meta[property="og:image"]', 'meta', { property: 'og:image', content: imageUrl });
+    setTag('link[rel="canonical"]', 'link', { rel: 'canonical', href: url });
+
+    document.head.querySelector('meta[name="robots"]')?.remove();
+    if (noindex) setTag('meta[name="robots"]', 'meta', { name: 'robots', content: 'noindex' });
+
+    document.getElementById('page-jsonld')?.remove();
+    if (jsonLdText) {
+      const script = document.createElement('script');
+      script.id = 'page-jsonld';
+      script.type = 'application/ld+json';
+      script.textContent = jsonLdText;
+      document.head.appendChild(script);
     }
-    if (description) {
-      setMeta('name', 'description', description);
-      setMeta('property', 'og:description', description);
-    }
-    setMeta('property', 'og:url', url);
-    setMeta('property', 'og:image', SITE_URL + image);
-    setCanonical(url);
-  }, [title, description, path, image]);
+  }, [title, description, url, imageUrl, jsonLdText, noindex]);
 
   return null;
 };
+
+// Migas de pan para Google: [['Inicio', '/'], ['Volquetes', '/proyecto/volquetes']]
+export const breadcrumb = (items) => ({
+  '@type': 'BreadcrumbList',
+  itemListElement: items.map(([name, path], i) => ({
+    '@type': 'ListItem', position: i + 1, name, item: SITE_URL + path
+  }))
+});
 
 export default Seo;

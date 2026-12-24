@@ -175,6 +175,24 @@ $transition: all 0.3s ease;
     }
   }
 
+  // Líneas de fabricación
+  &__lines ul {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 0.7rem 2rem;
+
+    a {
+      color: rgba(255, 255, 255, 0.7);
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: $transition;
+      &:hover { color: $secondary; }
+    }
+  }
+
+  &__lines { @media (max-width: 576px) { text-align: center; } }
+
   // Bottom Bar
   &__bottom {
     margin-top: 4rem;
