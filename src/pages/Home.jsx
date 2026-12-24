@@ -96,25 +96,42 @@ const Home = () => {
     // La lista está triplicada. Al pasar el segundo tercio, retrocedemos
     // exactamente el ancho de una copia. Como el contenido es idéntico, el
     // salto es invisible y el carrusel nunca se "desfasa" ni pega tirones.
-    const step = (ref) => {
-      const el = ref.current;
-      if (!el || el.children.length < 3) return;
-      el.scrollLeft += 1;
-      const primeraCopia = Math.floor(el.children.length / 3);
-      const anchoCopia = el.children[primeraCopia].offsetLeft - el.children[0].offsetLeft;
-      if (anchoCopia > 0 && el.scrollLeft >= anchoCopia * 2) {
-        el.scrollLeft -= anchoCopia;
-      }
+    // Solo se mueve el carrusel que está a la vista, y el ancho de la copia se
+    // mide una vez (medirlo en cada paso hacía más lento el celular).
+    const pistas = [productsRef.current, brandsRef.current].map((el) => ({ el, visible: false, anchoCopia: 0 }));
+
+    const medir = (pista) => {
+      const { children } = pista.el;
+      const primeraCopia = Math.floor(children.length / 3);
+      pista.anchoCopia = children[primeraCopia].offsetLeft - children[0].offsetLeft;
     };
 
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        const pista = pistas.find(({ el }) => el === entry.target);
+        pista.visible = entry.isIntersecting;
+        if (pista.visible) medir(pista);
+      });
+    });
+    pistas.forEach(({ el }) => observer.observe(el));
+
+    const remedir = () => pistas.filter((p) => p.visible).forEach(medir);
+    window.addEventListener('resize', remedir);
+
     const autoScroll = setInterval(() => {
-      if (!dragProps.current.isDown && !dragProps.current.isHovering) {
-        step(productsRef);
-        step(brandsRef);
-      }
+      if (dragProps.current.isDown || dragProps.current.isHovering) return;
+      pistas.forEach(({ el, visible, anchoCopia }) => {
+        if (!visible || anchoCopia <= 0) return;
+        const siguiente = el.scrollLeft + 1;
+        el.scrollLeft = siguiente >= anchoCopia * 2 ? siguiente - anchoCopia : siguiente;
+      });
     }, 30);
 
-    return () => clearInterval(autoScroll);
+    return () => {
+      clearInterval(autoScroll);
+      observer.disconnect();
+      window.removeEventListener('resize', remedir);
+    };
   }, []);
 
   // ==========================================
