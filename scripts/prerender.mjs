@@ -1,13 +1,20 @@
 // Se ejecuta después de "vite build": escribe un HTML completo por página, con su
 // propio título, descripción y contenido, y genera el sitemap y la página 404.
-import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import sharp from 'sharp';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = join(root, 'dist');
 const { pages, render, SITE_URL } = await import(pathToFileURL(join(root, 'dist-ssr', 'entry-server.js')).href);
-const template = readFileSync(join(dist, 'index.html'), 'utf8');
+
+// El CSS va dentro del HTML: el navegador pinta sin esperar otro archivo
+const template = readFileSync(join(dist, 'index.html'), 'utf8').replace(
+  /<link rel="stylesheet"[^>]*href="(\/assets\/[^"]+\.css)"[^>]*>/,
+  (_, href) => `<style>${readFileSync(join(dist, href), 'utf8')}</style>`
+);
+if (!template.includes('<style>')) throw new Error('No se encontró el CSS para incluirlo en el HTML');
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
@@ -55,5 +62,15 @@ ${urls.join('\n')}
 </urlset>
 `);
 
+// Versiones livianas de cada foto, las que pide el componente <Img>
+const fotos = readdirSync(dist).filter((f) => f.endsWith('.webp'));
+for (const ancho of [480, 800]) {
+  mkdirSync(join(dist, 's', String(ancho)), { recursive: true });
+  await Promise.all(fotos.map((f) => sharp(join(dist, f))
+    .resize({ width: ancho, withoutEnlargement: true })
+    .webp({ quality: 78 })
+    .toFile(join(dist, 's', String(ancho), f))));
+}
+
 rmSync(join(root, 'dist-ssr'), { recursive: true, force: true });
-console.log(`Pre-renderizadas ${pages.length} páginas + 404 + sitemap`);
+console.log(`Pre-renderizadas ${pages.length} páginas + 404 + sitemap; ${fotos.length} fotos optimizadas`);

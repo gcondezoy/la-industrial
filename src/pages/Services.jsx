@@ -1,5 +1,6 @@
 import React from 'react';
 import Seo from '../components/Seo';
+import Img from '../components/Img';
 import './Services.scss';
 
 const Services = () => {
@@ -16,6 +17,7 @@ const Services = () => {
             src="/taller-alargamiento-chasis-camiones.webp"
             alt="Soldadura y Fabricación de Carrocerías"
             className="services-hero__bg"
+            fetchPriority="high"
           />
         <div className="services-hero__overlay"></div>
 
@@ -39,7 +41,7 @@ const Services = () => {
               
               <div className="catalog-card">
                 <div className="card-img-wrap">
-                  <img src="/carrocerias-metálicas.webp" alt="Carrocerías Metálicas Robustas" />
+                  <Img src="/carrocerias-metálicas.webp" alt="Carrocerías Metálicas Robustas" sizes="(max-width: 768px) 90vw, 380px" loading="lazy" />
                 </div>
                 <div className="card-content">
                   <h3>Carrocerías Metálicas</h3>
@@ -49,7 +51,7 @@ const Services = () => {
 
               <div className="catalog-card">
                 <div className="card-img-wrap">
-                  <img src="/baranda-madera-panagra-peru.webp" alt="Carrocerías de Madera Seleccionada" />
+                  <Img src="/baranda-madera-panagra-peru.webp" alt="Carrocerías de Madera Seleccionada" sizes="(max-width: 768px) 90vw, 380px" loading="lazy" />
                 </div>
                 <div className="card-content">
                   <h3>Carrocerías en Madera</h3>
@@ -59,7 +61,7 @@ const Services = () => {
 
               <div className="catalog-card">
                 <div className="card-img-wrap">
-                  <img src="/diseño-carga-industrial.webp" alt="Diseño Estructural Personalizado" />
+                  <Img src="/diseño-carga-industrial.webp" alt="Diseño Estructural Personalizado" sizes="(max-width: 768px) 90vw, 380px" loading="lazy" />
                 </div>
                 <div className="card-content">
                   <h3>Diseño y Cálculo a Medida</h3>
@@ -69,7 +71,7 @@ const Services = () => {
 
               <div className="catalog-card">
                 <div className="card-img-wrap">
-                  <img src="/Diseño-calculo-medida.webp" alt="Soluciones para Carga Pesada" />
+                  <Img src="/Diseño-calculo-medida.webp" alt="Soluciones para Carga Pesada" sizes="(max-width: 768px) 90vw, 380px" loading="lazy" />
                 </div>
                 <div className="card-content">
                   <h3>Unidades Especializadas</h3>
@@ -87,7 +89,7 @@ const Services = () => {
               
               <div className="catalog-card">
                 <div className="card-img-wrap">
-                  <img src="/chasis-camion-azul-sin-carroceria.webp" alt="Servicio de Arenado e Imprimación" />
+                  <Img src="/chasis-camion-azul-sin-carroceria.webp" alt="Servicio de Arenado e Imprimación" sizes="(max-width: 768px) 90vw, 380px" loading="lazy" />
                 </div>
                 <div className="card-content">
                   <h3>Arenado Profesional (Sandblasting)</h3>
@@ -97,7 +99,7 @@ const Services = () => {
 
               <div className="catalog-card">
                 <div className="card-img-wrap">
-                  <img src="/baranda-madera-aerografia-personalizada.webp" alt="Pintura Epóxica Industrial" />
+                  <Img src="/baranda-madera-aerografia-personalizada.webp" alt="Pintura Epóxica Industrial" sizes="(max-width: 768px) 90vw, 380px" loading="lazy" />
                 </div>
                 <div className="card-content">
                   <h3>Recubrimiento Epóxico y Acabados</h3>
@@ -115,7 +117,7 @@ const Services = () => {
               
               <div className="catalog-card">
                 <div className="card-img-wrap">
-                  <img src="/plataforma-carga-pesada-metalica.webp" alt="Mantenimiento Estructural Correctivo" />
+                  <Img src="/plataforma-carga-pesada-metalica.webp" alt="Mantenimiento Estructural Correctivo" sizes="(max-width: 768px) 90vw, 380px" loading="lazy" />
                 </div>
                 <div className="card-content">
                   <h3>Reparación de Carrocerías</h3>
@@ -125,7 +127,7 @@ const Services = () => {
 
               <div className="catalog-card">
                 <div className="card-img-wrap">
-                  <img src="/tolva-estructural-volteo-azul.webp" alt="Reforzamiento de Componentes Críticos" />
+                  <Img src="/tolva-estructural-volteo-azul.webp" alt="Reforzamiento de Componentes Críticos" sizes="(max-width: 768px) 90vw, 380px" loading="lazy" />
                 </div>
                 <div className="card-content">
                   <h3>Reforzamiento Estructural</h3>
@@ -135,7 +137,7 @@ const Services = () => {
 
               <div className="catalog-card">
                 <div className="card-img-wrap">
-                  <img src="/baranda-metalica-abierta-utilitario.webp" alt="Asesoría Técnica de Flotas" />
+                  <Img src="/baranda-metalica-abierta-utilitario.webp" alt="Asesoría Técnica de Flotas" sizes="(max-width: 768px) 90vw, 380px" loading="lazy" />
                 </div>
                 <div className="card-content">
                   <h3>Evaluación y Diagnóstico Técnico</h3>

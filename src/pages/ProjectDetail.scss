@@ -290,7 +290,7 @@ $whatsapp-green: #25d366;
       
       .whatsapp-btn {
         display: inline-block;
-        background-color: $whatsapp-green;
+        background-color: #0f7f3f; // verde oscuro: el texto blanco se lee mejor
         color: #ffffff;
         text-decoration: none;
         padding: 12px 20px;
@@ -299,7 +299,7 @@ $whatsapp-green: #25d366;
         font-size: 0.95rem;
         transition: background-color 0.2s ease;
         
-        &:hover { background-color: darken($whatsapp-green, 5%); }
+        &:hover { background-color: #0b6632; }
       }
     }
   }

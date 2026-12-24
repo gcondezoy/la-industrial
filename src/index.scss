@@ -1,3 +1,18 @@
+// Fuentes propias (antes se pedían a Google Fonts y retrasaban la carga)
+@font-face {
+  font-family: 'Inter';
+  font-weight: 300 700;
+  font-display: swap;
+  src: url('/fonts/inter.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Montserrat';
+  font-weight: 700 900;
+  font-display: swap;
+  src: url('/fonts/montserrat.woff2') format('woff2');
+}
+
 :root {
  // Colores extraídos del logo de La Industrial S.A.C.
   --primary: #173e81;    // El azul marino del globo y la tipografía

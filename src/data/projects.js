@@ -96,7 +96,9 @@ export const productLines = [
       '/baranda-con-canastilla.webp',
       '/baranda-madera-expuesta-towner.webp',
       '/baranda-madera-panagra-peru.webp',
-      '/baranda-madera-pintura-fenix.webp'
+      '/baranda-madera-pintura-fenix.webp',
+      '/camion-fuso-carroceria-madera-verde.webp',
+      '/camion-fuso-carroceria-mixta-azul.webp'
     ],
     specs: [
       'Listones de madera selecta tratada contra la humedad y torsión',
@@ -228,7 +230,8 @@ export const productLines = [
     desc: 'Estructuras rodantes de múltiples ejes para carga pesada y contenedores.',
     longDesc: 'Semirremolques diseñados para el transporte de contenedores estandarizados de 20 y 40 pies, así como carga general sobredimensionada.',
     images: [
-      '/plataforma-carga-pesada-metalica.webp'
+      '/plataforma-carga-pesada-metalica.webp',
+      '/camion-plataforma-metalica-azul.webp'
     ],
     specs: [
       'Vigas principales en perfil "I" de acero estructural de alta resistencia',

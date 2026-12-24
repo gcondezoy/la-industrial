@@ -37,6 +37,9 @@
 
   .menu-toggle {
     display: none;
+    background: none;
+    border: none;
+    line-height: 0;
     font-size: 1.6rem;
     color: var(--primary);
     cursor: pointer;

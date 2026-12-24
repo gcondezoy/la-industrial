@@ -3,6 +3,7 @@ import { useParams, Link, useNavigate } from 'react-router-dom';
 import { productLines } from '../data/projects.js';
 import { lineSeo, altFromFile } from '../data/seo.js';
 import Seo, { SITE_URL, breadcrumb } from '../components/Seo';
+import Img from '../components/Img';
 import NotFound from './NotFound';
 import './ProjectDetail.scss';
 
@@ -69,7 +70,13 @@ const ProjectDetail = () => {
                     className="product-photo-item"
                     onClick={() => setSelectedImage(imgUrl)} // Abrimos la imagen al hacer clic
                   >
-                    <img src={imgUrl} alt={`${h1}: ${altFromFile(imgUrl)}`} loading={idx < 4 ? 'eager' : 'lazy'} />
+                    <Img
+                      src={imgUrl}
+                      alt={`${h1}: ${altFromFile(imgUrl)}`}
+                      sizes="(max-width: 576px) 90vw, 330px"
+                      loading={idx < 2 ? 'eager' : 'lazy'}
+                      fetchPriority={idx === 0 ? 'high' : 'auto'}
+                    />
                   </div>
                 ))}
               </div>
@@ -87,7 +94,7 @@ const ProjectDetail = () => {
                   {line.projects.map((work) => (
                     <Link key={work.id} to={`/proyecto/${line.id}/${work.id}`} className="work-card">
                       <div className="work-cover">
-                        <img src={work.images[0]} alt={work.title} loading="lazy" />
+                        <Img src={work.images[0]} alt={work.title} sizes="330px" loading="lazy" />
                         <span className="work-badge">
                           {work.images.length} fotos{work.videos?.length > 0 && ` · ${work.videos.length} videos`}
                         </span>

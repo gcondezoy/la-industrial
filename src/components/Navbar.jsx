@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { NavLink, Link, useLocation } from 'react-router-dom';
 import { FaBars, FaTimes } from 'react-icons/fa';
+import Img from './Img';
 import './Navbar.scss';
 
 const Navbar = () => {
@@ -35,12 +36,18 @@ const Navbar = () => {
       <div className="container">
         
         <Link to="/" className="nav-logo">
-          <img src="/logo.webp" alt="Carrocerías La Industrial" />
+          <Img src="/logo.webp" alt="Carrocerías La Industrial" sizes="200px" />
         </Link>
 
-        <div className="menu-toggle" onClick={toggleMenu}>
+        <button
+          type="button"
+          className="menu-toggle"
+          onClick={toggleMenu}
+          aria-label={menuOpen ? 'Cerrar menú' : 'Abrir menú'}
+          aria-expanded={menuOpen}
+        >
           {menuOpen ? <FaTimes /> : <FaBars />}
-        </div>
+        </button>
 
         <div className={`nav-menu ${menuOpen ? 'active' : ''}`}>
           <div className="nav-links">

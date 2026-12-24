@@ -30,10 +30,16 @@ export function initAnalytics() {
   window.gtag('js', new Date());
   window.gtag('config', GA_ID);
 
-  const script = document.createElement('script');
-  script.async = true;
-  script.src = `https://www.googletagmanager.com/gtag/js?id=${GA_ID}`;
-  document.head.appendChild(script);
+  // Se descarga cuando la página ya cargó, para no hacerla más lenta. Lo que
+  // pase antes queda guardado en dataLayer y se envía después.
+  const cargar = () => {
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = `https://www.googletagmanager.com/gtag/js?id=${GA_ID}`;
+    document.head.appendChild(script);
+  };
+  if (document.readyState === 'complete') cargar();
+  else window.addEventListener('load', cargar);
 
   // Un solo oyente cubre todos los enlaces de contacto, también los futuros
   document.addEventListener('click', (e) => {

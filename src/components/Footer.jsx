@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 // Agrega FaTiktok a tu lista de importaciones
 import { FaFacebookF, FaInstagram, FaTiktok, FaWhatsapp } from 'react-icons/fa';
 import { lineSeo } from '../data/seo.js';
+import Img from './Img';
 import './Footer.scss';
 
 // Números de contacto: cada uno abre WhatsApp con un mensaje ya escrito
@@ -28,7 +29,7 @@ const Footer = () => {
           <div className="footer__brand">
             <div className="footer-logo">
               {/* Asegúrate de que logo.webp esté en tu carpeta public/ */}
-              <img src="/logo.webp" alt="La Industrial S.A.C. Logo" />
+              <Img src="/logo.webp" alt="La Industrial S.A.C. Logo" sizes="160px" loading="lazy" />
             </div>
             <p>Especialistas en la fabricación de carrocerías en metal y madera, estructuras robustas y soluciones integrales para el transporte pesado a nivel nacional.</p>
           </div>
@@ -68,13 +69,13 @@ const Footer = () => {
           <div className="footer__social">
             <h3>Síguenos</h3>
             <div className="social-links">
-              <a href="https://www.tiktok.com/@la_industrialeirl_2023?_r=1&_t=ZS-96rVuJSY2Pg" target="_blank" rel="noopener noreferrer" className="social-icon tiktok">
+              <a href="https://www.tiktok.com/@la_industrialeirl_2023?_r=1&_t=ZS-96rVuJSY2Pg" target="_blank" rel="noopener noreferrer" className="social-icon tiktok" aria-label="TikTok de La Industrial">
                 <FaTiktok />
               </a>
-              <a href="https://www.facebook.com/LaIndustrialEIRL" target="_blank" rel="noopener noreferrer" className="social-icon facebook">
+              <a href="https://www.facebook.com/LaIndustrialEIRL" target="_blank" rel="noopener noreferrer" className="social-icon facebook" aria-label="Facebook de La Industrial">
                 <FaFacebookF />
               </a>
-              <a href="https://www.instagram.com/laindustrialeirl/" target="_blank" rel="noopener noreferrer" className="social-icon instagram">
+              <a href="https://www.instagram.com/laindustrialeirl/" target="_blank" rel="noopener noreferrer" className="social-icon instagram" aria-label="Instagram de La Industrial">
                 <FaInstagram />
               </a>
             </div>

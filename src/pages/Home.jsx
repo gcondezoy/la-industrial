@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ChevronLeft, ChevronRight, ShieldCheck, Clock, Award } from 'lucide-react';
 import { productLines } from '../data/projects.js';
 import Seo from '../components/Seo';
+import Img from '../components/Img';
 import { track } from '../analytics.js';
 import './Home.scss';
 
@@ -171,7 +172,7 @@ const Home = () => {
       <section className="hero-slider">
         {heroSlides.map((slide, index) => (
           <div key={index} className={`slide ${index === currentSlide ? 'active' : ''}`}>
-            <img src={slide.img} alt={slide.title} className="slide-bg" />
+            <img src={slide.img} alt={slide.title} className="slide-bg" fetchPriority={index === 0 ? 'high' : 'low'} />
             <div className="slide-overlay"></div>
             <div className="slide-content">
               {/* Un solo h1 por página: el del primer slide */}
@@ -186,6 +187,7 @@ const Home = () => {
             <button 
               key={index} 
               className={`dot ${index === currentSlide ? 'active' : ''}`}
+              aria-label={`Ver imagen ${index + 1}`}
               onClick={() => setCurrentSlide(index)}
             />
           ))}
@@ -224,14 +226,14 @@ const Home = () => {
           <p>Deja tu proyecto en nuestras manos y nos convertiremos en tus socios estratégicos brindando soluciones requeridas para tu negocio según tus necesidades de carga y transporte.</p>
         </div>
         <div className="info-img slide-in-right">
-          <img src="/chasis-camion-azul-sin-carroceria.webp" alt="Chasis de camión" />
+          <Img src="/chasis-camion-azul-sin-carroceria.webp" alt="Chasis de camión sin carrocería" sizes="(max-width: 992px) 90vw, 50vw" loading="lazy" />
         </div>
       </section>
 
       {/* 4. SECCIÓN EXPERTOS */}
       <section className="info-split reverse">
         <div className="info-img slide-in-left">
-          <img src="/furgon-heavy-duty-isuzu.webp" alt="Furgón terminado" />
+          <Img src="/furgon-heavy-duty-isuzu.webp" alt="Furgón para camión Isuzu terminado" sizes="(max-width: 992px) 90vw, 50vw" loading="lazy" />
         </div>
         <div className="info-text slide-in-right">
           <h2>Expertos en la fabricación de todo tipo de carrocerías</h2>
@@ -268,7 +270,7 @@ const Home = () => {
           onTouchStart={handleTouchStart}
           onTouchEnd={handleTouchEnd}
         >
-          <button className="slider-btn prev" onClick={() => scrollSlider(productsRef, 'left')}>
+          <button className="slider-btn prev" aria-label="Anterior" onClick={() => scrollSlider(productsRef, 'left')}>
             <ChevronLeft size={24} />
           </button>
           
@@ -281,14 +283,15 @@ const Home = () => {
             onMouseMove={(e) => handleMouseMove(e, productsRef)}
           >
             {displayProducts.map((product, index) => {
+              const esCopia = index >= productLines.length; // repetidas solo para el bucle
               const coverImg = product.images && product.images.length > 0 ? product.images[0] : '/placeholder-camion.webp';
               
               return (
-                <div key={`${product.id}-${index}`} className="product-tall-card">
-                  <img src={coverImg} alt={product.title} loading="lazy" />
+                <div key={`${product.id}-${index}`} className="product-tall-card" aria-hidden={esCopia}>
+                  <Img src={coverImg} alt={product.title} sizes="280px" loading="lazy" />
                   <div className="card-overlay">
                     <h3>{product.title}</h3>
-                    <Link to={`/proyecto/${product.id}`} className="btn-outline" onDragStart={(e) => e.preventDefault()}>
+                    <Link to={`/proyecto/${product.id}`} className="btn-outline" tabIndex={esCopia ? -1 : undefined} onDragStart={(e) => e.preventDefault()}>
                       VER DETALLES →
                     </Link>
                   </div>
@@ -297,7 +300,7 @@ const Home = () => {
             })}
           </div>
 
-          <button className="slider-btn next" onClick={() => scrollSlider(productsRef, 'right')}>
+          <button className="slider-btn next" aria-label="Siguiente" onClick={() => scrollSlider(productsRef, 'right')}>
             <ChevronRight size={24} />
           </button>
         </div>
@@ -313,7 +316,7 @@ const Home = () => {
           onTouchStart={handleTouchStart}
           onTouchEnd={handleTouchEnd}
         >
-          <button className="slider-btn prev" onClick={() => scrollSlider(brandsRef, 'left')}>
+          <button className="slider-btn prev" aria-label="Anterior" onClick={() => scrollSlider(brandsRef, 'left')}>
             <ChevronLeft size={24} />
           </button>
           
@@ -326,13 +329,13 @@ const Home = () => {
             onMouseMove={(e) => handleMouseMove(e, brandsRef)}
           >
             {displayMarcas.map((marca, index) => (
-              <div key={`${marca.name}-${index}`} className="brand-item">
+              <div key={`${marca.name}-${index}`} className="brand-item" aria-hidden={index >= marcas.length}>
                 <img src={marca.img} alt={marca.alt} loading="lazy" />
               </div>
             ))}
           </div>
 
-          <button className="slider-btn next" onClick={() => scrollSlider(brandsRef, 'right')}>
+          <button className="slider-btn next" aria-label="Siguiente" onClick={() => scrollSlider(brandsRef, 'right')}>
             <ChevronRight size={24} />
           </button>
         </div>
@@ -343,7 +346,7 @@ const Home = () => {
         <h2 className="text-center scroll-animate">SOLICITA TU COTIZACIÓN</h2>
         <div className="contact-container">
           <div className="contact-image slide-in-left">
-            <img src="/baranda-comercial-blanca-canastilla.webp" alt="Cotización de carrocería" /> 
+            <Img src="/baranda-comercial-blanca-canastilla.webp" alt="Camión con baranda metálica y canastilla" sizes="(max-width: 992px) 90vw, 45vw" loading="lazy" /> 
           </div>
           <div className="contact-form-wrapper slide-in-right">
             <form className="quote-form" onSubmit={handleQuoteSubmit}>

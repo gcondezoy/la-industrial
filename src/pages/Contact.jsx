@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import { motion } from 'framer-motion';
 import { FaMapMarkerAlt, FaPhoneAlt, FaEnvelope, FaClock } from 'react-icons/fa';
 import Seo from '../components/Seo';
 import { track } from '../analytics.js';
@@ -71,17 +70,18 @@ const Contacto = () => {
           src="/camion-plataforma-metalica-azul.webp"
           alt="Contacto La Industrial SAC"
           className="contact-hero__bg"
+          fetchPriority="high"
         />
         <div className="contact-hero__overlay"></div>
 
         <div className="container relative-z">
           <span className="overline">Contacto</span>
-          <motion.h1 initial={{ opacity:0, y:20 }} animate={{ opacity:1, y:0 }}>
+          <h1>
             Cotiza tu <span className="highlight">Carrocería</span>
-          </motion.h1>
-          <motion.p initial={{ opacity:0, y:20 }} animate={{ opacity:1, y:0 }} transition={{ delay: 0.2 }}>
+          </h1>
+          <p>
             Cotiza con nosotros. Nuestro equipo de ingenieros y especialistas está listo para asesorarte.
-          </motion.p>
+          </p>
         </div>
       </header>
 
@@ -91,12 +91,7 @@ const Contacto = () => {
           <div className="contact-grid">
             
             {/* Columna Izquierda: Información */}
-            <motion.div 
-              className="info-column"
-              initial={{ opacity: 0, x: -30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-            >
+            <div className="info-column">
               <h2>Información de Contacto</h2>
               <p className="intro-text">Estamos a tu disposición para consultas técnicas, diseño estructural y cotización de flotas completas.</p>
 
@@ -106,7 +101,7 @@ const Contacto = () => {
                   <div>
                     <h3>Planta Principal</h3>
                     {/* DIRECCIÓN ACTUALIZADA AQUÍ */}
-                    <p>Casa huerta San Pedro MZ B<br />Lote 6, Puente Piedra<br />Lima, Perú</p>
+                    <p>Calle C - Casa Huerta San Pedro<br />Mz. B Lote 6, Puente Piedra<br />Lima 15117, Perú</p>
                   </div>
                 </div>
 
@@ -138,15 +133,10 @@ const Contacto = () => {
                   </div>
                 </div>
               </div>
-            </motion.div>
+            </div>
 
             {/* Columna Derecha: Formulario */}
-            <motion.div 
-              className="form-column"
-              initial={{ opacity: 0, x: 30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-            >
+            <div className="form-column">
               <div className="contact-form-card">
                 <h2>Envíanos los datos de tu camión</h2>
                 <form onSubmit={handleSubmit}>
@@ -205,17 +195,12 @@ const Contacto = () => {
                   )}
                 </form>
               </div>
-            </motion.div>
+            </div>
 
           </div>
 
           {/* 3. NUEVA SECCIÓN DEL MAPA */}
-          <motion.div 
-            className="contact-map-container"
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-          >
+          <div className="contact-map-container">
             <h2>Encuéntranos en nuestro Taller</h2>
             <div className="map-wrapper">
               <iframe
@@ -229,7 +214,7 @@ const Contacto = () => {
                 referrerPolicy="no-referrer-when-downgrade"
               ></iframe>
             </div>
-          </motion.div>
+          </div>
 
         </div>
       </section>

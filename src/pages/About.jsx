@@ -1,6 +1,7 @@
 import React from 'react';
 import './About.scss';
 import Seo from '../components/Seo';
+import Img from '../components/Img';
 import { Target, Lightbulb, Settings, Truck, Wrench } from 'lucide-react';
 
 const About = () => {
@@ -29,7 +30,8 @@ const About = () => {
             </div>
             
             <div className="split-image">
-              <img
+              <Img
+                sizes="(max-width: 992px) 90vw, 480px"
                 src="/taller-nosotros.webp"
                 alt="Taller de fabricación de carrocerías La Industrial en plena producción"
               />

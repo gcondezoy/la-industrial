@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { productLines } from '../data/projects.js';
 import Seo from '../components/Seo';
+import Img from '../components/Img';
 import './Portfolio.scss';
 
 const Portfolio = () => {
@@ -57,7 +58,7 @@ const Portfolio = () => {
                 className="project-card"
               >
                 <div className="card-image">
-                  <img src={coverImage} alt={line.title} loading="lazy" />
+                  <Img src={coverImage} alt={line.title} sizes="(max-width: 768px) 90vw, 380px" loading="lazy" />
                 </div>
                 
                 <div className="card-info">

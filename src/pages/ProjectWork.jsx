@@ -3,6 +3,7 @@ import { useParams, Link } from 'react-router-dom';
 import { productLines } from '../data/projects.js';
 import { lineSeo } from '../data/seo.js';
 import Seo, { SITE_URL, breadcrumb } from '../components/Seo';
+import Img from '../components/Img';
 import NotFound from './NotFound';
 import './ProjectDetail.scss';
 
@@ -78,7 +79,13 @@ const ProjectWork = () => {
                   className="product-photo-item"
                   onClick={() => setSelectedImage(imgUrl)}
                 >
-                  <img src={imgUrl} alt={`${work.title} - foto ${idx + 1}`} loading="lazy" />
+                  <Img
+                    src={imgUrl}
+                    alt={`${work.title} - foto ${idx + 1}`}
+                    sizes="(max-width: 576px) 90vw, 330px"
+                    loading={idx < 2 ? 'eager' : 'lazy'}
+                    fetchPriority={idx === 0 ? 'high' : 'auto'}
+                  />
                 </div>
               ))}
             </div>
