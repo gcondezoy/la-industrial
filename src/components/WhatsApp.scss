@@ -34,3 +34,21 @@
     }
   }
 }
+
+// Botón con texto para cotizar (Inicio, galerías y foto ampliada)
+.whatsapp-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.85rem 1.5rem;
+  border-radius: 30px;
+  background-color: #0f7f3f; // verde oscuro: el texto blanco se lee mejor
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+
+  svg { font-size: 1.4rem; flex-shrink: 0; }
+  &:hover { background-color: #0b6632; }
+}

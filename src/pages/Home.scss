@@ -96,16 +96,23 @@ $white: #ffffff;
         @media (min-width: 768px) { font-size: 1.25rem; }
       }
 
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.8rem;
+      }
+
       .btn-primary {
         display: inline-block;
-        background-color: #27304b; 
+        background-color: transparent;
+        border: 2px solid rgba(255, 255, 255, 0.7);
         color: $white;
-        padding: 1rem 2.5rem;
+        padding: 0.75rem 1.5rem;
         border-radius: 30px;
         font-weight: 700;
         text-decoration: none;
         transition: background 0.3s;
-        &:hover { background-color: $azul-profundo; }
+        &:hover { background-color: rgba(255, 255, 255, 0.15); }
       }
     }
   }

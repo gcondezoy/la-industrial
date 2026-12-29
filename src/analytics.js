@@ -17,6 +17,7 @@ const EVENTOS = [
 ];
 
 function ubicacion(link) {
+  if (link.dataset.ubicacion) return link.dataset.ubicacion;
   if (link.closest('.whatsapp-float')) return 'boton_flotante';
   if (link.closest('.footer')) return 'footer';
   return 'contenido';

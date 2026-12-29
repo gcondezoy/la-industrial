@@ -4,6 +4,7 @@ import { productLines } from '../data/projects.js';
 import { lineSeo } from '../data/seo.js';
 import Seo, { SITE_URL, breadcrumb } from '../components/Seo';
 import Img from '../components/Img';
+import WhatsAppCta from '../components/WhatsAppCta';
 import NotFound from './NotFound';
 import './ProjectDetail.scss';
 
@@ -152,7 +153,15 @@ const ProjectWork = () => {
       {selectedImage && (
         <div className="lightbox-overlay" onClick={() => setSelectedImage(null)}>
           <span className="lightbox-close">&times;</span>
-          <img src={selectedImage} alt={`Ampliación - ${work.title}`} className="lightbox-image" />
+          <div className="lightbox-photo">
+            <img src={selectedImage} alt={`Ampliación - ${work.title}`} className="lightbox-image" />
+            <WhatsAppCta
+              ubicacion="foto_ampliada"
+              mensaje={`Hola, quiero cotizar un trabajo como este (${work.title}): ${encodeURI(SITE_URL + selectedImage)}`}
+            >
+              Quiero uno así
+            </WhatsAppCta>
+          </div>
         </div>
       )}
 

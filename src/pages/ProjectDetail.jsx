@@ -4,6 +4,7 @@ import { productLines } from '../data/projects.js';
 import { lineSeo, altFromFile } from '../data/seo.js';
 import Seo, { SITE_URL, breadcrumb } from '../components/Seo';
 import Img from '../components/Img';
+import WhatsAppCta from '../components/WhatsAppCta';
 import NotFound from './NotFound';
 import './ProjectDetail.scss';
 
@@ -62,6 +63,15 @@ const ProjectDetail = () => {
           {/* Columna Izquierda: Galería Masiva */}
           <div className="detail-media">
             <h2>Galería de Unidades Entregadas</h2>
+            <div className="gallery-cta">
+              <p>¿Te gusta algún modelo? Toca la foto para verla en grande.</p>
+              <WhatsAppCta
+                ubicacion="galeria"
+                mensaje={`Hola, vi en su página web: ${h1}. Quiero una cotización para mi camión.`}
+              >
+                Cotizar por WhatsApp
+              </WhatsAppCta>
+            </div>
             {line.images.length > 0 ? (
               <div className="products-photos-grid">
                 {line.images.map((imgUrl, idx) => (
@@ -177,7 +187,15 @@ const ProjectDetail = () => {
       {selectedImage && (
         <div className="lightbox-overlay" onClick={() => setSelectedImage(null)}>
           <span className="lightbox-close">&times;</span>
-          <img src={selectedImage} alt="Ampliación de carrocería" className="lightbox-image" />
+          <div className="lightbox-photo">
+            <img src={selectedImage} alt="Ampliación de carrocería" className="lightbox-image" />
+            <WhatsAppCta
+              ubicacion="foto_ampliada"
+              mensaje={`Hola, quiero cotizar un modelo como este (${h1}): ${encodeURI(SITE_URL + selectedImage)}`}
+            >
+              Quiero uno así
+            </WhatsAppCta>
+          </div>
         </div>
       )}
     </div>

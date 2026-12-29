@@ -57,6 +57,18 @@ $whatsapp-green: #25d366;
       text-transform: uppercase;
     }
 
+    .gallery-cta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 20px;
+      margin: 0 0 20px;
+
+      p { margin: 0; color: $text-light; line-height: 1.5; }
+      @media (max-width: 576px) { .whatsapp-cta { width: 100%; } }
+    }
+
     .products-photos-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
@@ -407,6 +419,16 @@ $whatsapp-green: #25d366;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
     object-fit: contain; // Mantiene la foto sin cortes
     animation: zoomIn 0.3s ease; // Animación de entrada fluida
+  }
+
+  // Foto ampliada con su botón para cotizar ese modelo
+  .lightbox-photo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+
+    .lightbox-image { max-height: 78vh; }
   }
 
   .lightbox-video {

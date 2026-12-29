@@ -4,6 +4,7 @@ import { ChevronLeft, ChevronRight, ShieldCheck, Clock, Award } from 'lucide-rea
 import { productLines } from '../data/projects.js';
 import Seo from '../components/Seo';
 import Img from '../components/Img';
+import WhatsAppCta from '../components/WhatsAppCta';
 import { track } from '../analytics.js';
 import './Home.scss';
 
@@ -195,7 +196,15 @@ const Home = () => {
               {/* Un solo h1 por página: el del primer slide */}
               {index === 0 ? <h1>{slide.title}</h1> : <h2>{slide.title}</h2>}
               <p>{slide.desc}</p>
-              <Link to="/contacto" className="btn-primary">COTIZA AQUÍ →</Link>
+              <div className="hero-actions">
+                <WhatsAppCta
+                  ubicacion="inicio_portada"
+                  mensaje="Hola, vi su página web y quiero cotizar una carrocería para mi camión."
+                >
+                  Cotizar por WhatsApp
+                </WhatsAppCta>
+                <Link to="/proyectos" className="btn-primary">Ver modelos</Link>
+              </div>
             </div>
           </div>
         ))}
